@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bryson — Web Design Portfolio</title>
+<meta name="description" content="Live website demos by Bryson: clean, modern, dark, premium-animated, and AI-assistant sites. Mobile-first web design for small businesses &amp; creators.">
+<style>
+  :root{--brand:#6366f1;--brand2:#8b5cf6;--ink:#1e1b4b;--muted:#5b5b76;--bg:#fafafe;--card:#fff;--border:#ececf4}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  header{background:linear-gradient(135deg,var(--brand),var(--brand2) 60%,#22d3ee);color:#fff;text-align:center;padding:60px 20px}
+  header h1{font-size:2.3rem;font-weight:800}
+  header p{max-width:600px;margin:10px auto 0;opacity:.95}
+  .wrap{max-width:960px;margin:0 auto;padding:40px 20px}
+  h2{font-size:1.6rem;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(99,102,241,.08);transition:transform .2s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(99,102,241,.16)}
+  .card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--border)}
+  .card-body{padding:16px;display:flex;flex-direction:column;flex:1}
+  .card-body h4{font-size:1rem}
+  .card-body p{font-size:.85rem;color:var(--muted);flex:1}
+  .card-body .tag{display:inline-block;background:#eef2ff;color:var(--brand);font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px;margin-top:8px;align-self:flex-start}
+  .card-body .go{display:block;margin-top:12px;background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:10px;border-radius:10px}
+  .card-body .go:hover{filter:brightness(1.1)}
+  .note{background:#eef2ff;border-left:4px solid var(--brand);padding:16px 18px;border-radius:8px;font-size:.9rem;color:#3730a3;margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bryson · Web Design Portfolio</h1>
+  <p>Click any project to view a LIVE demo — every one is a real, working, mobile-first website (click browse &amp; scroll around, even try the AI chat).</p>
+</header>
+<div class="wrap">
+  <h2>Live Project Demos</h2>
+  <p class="sub">Four styles, one consistent promise: fast, secure, mobile-first. Click to explore.</p>
+  <div class="grid">
+    <div class="card">
+      <img src="img/harborview.png" alt="Clean business site demo">
+      <div class="card-body">
+        <h4>Clean Business Site</h4>
+        <p>Local service business. Trustworthy, fast, tap-to-call.</p>
+        <span class="tag">Clean</span>
+        <a class="go" href="./clean/index.html">View Live Demo</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="img/summit_dark.png" alt="Dark gym site demo">
+      <div class="card-body">
+        <h4>Modern Dark-Mode Site</h4>
+        <p>Gym &amp; fitness. Dark premium look, photo hero.</p>
+        <span class="tag">Dark</span>
+        <a class="go" href="./dark/index.html">View Live Demo</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="img/crownside_premium.png" alt="Premium animated dental site demo">
+      <div class="card-body">
+        <h4>Premium Animated Site</h4>
+        <p>Dental studio. Photography, serif, scroll animations.</p>
+        <span class="tag">Premium</span>
+        <a class="go" href="./premium/index.html">View Live Demo</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="img/rosies.png" alt="Restaurant with AI assistant demo">
+      <div class="card-body">
+        <h4>Restaurant + AI Assistant</h4>
+        <p>Mom-and-pop eatery with menu &amp; 24/7 AI chat. Try the red button!</p>
+        <span class="tag">AI assistant</span>
+        <a class="go" href="./restaurant/index.html">View Live Demo</a>
+      </div>
+    </div>
+  </div>
+  <div class="note">
+    All demos are concept designs showing the range of what I build. Every
+    client site is customized to their business. I build static, secure,
+    fast-loading sites with free hosting — and can add a 24/7 AI assistant.
+  </div>
+</div>
+</body>
+</html>

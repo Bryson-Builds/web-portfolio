@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crownside Dental Studio | Wichita KS Family Dentistry</title>
+<meta name="description" content="Crownside Dental Studio — Family Dentistry, Cosmetic Care &amp; Emergency Visits in Wichita KS. Call (316) 555-0117.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#14213d; --gold:#c9a227; --teal:#1d6f6f; --cream:#faf7f2;
+    --char:#2b2b2b; --muted:#6b7280; --white:#fff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.7;overflow-x:hidden}
+  ::selection{background:var(--gold);color:#fff}
+
+  /* Entrance animation helpers */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.visible{opacity:1;transform:none}
+  .delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+
+  /* HERO with stock image */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden}
+  .hero .bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1400&q=80');background-size:cover;background-position:center;transform:scale(1.08);animation:heroZoom 18s ease-out forwards}
+  @keyframes heroZoom{0%{transform:scale(1.08);}100%{transform:scale(1)}}
+  .hero .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,33,61,.62),rgba(20,33,61,.78))}
+  .hero .inner{position:relative;z-index:2;max-width:720px;padding:40px 24px}
+  .hero .eyebrow{font-size:.8rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  .hero h1{font-family:'Playfair Display',serif;font-size:3.3rem;font-weight:800;line-height:1.1;margin-bottom:16px}
+  .hero p{font-size:1.2rem;opacity:.92;margin-bottom:28px}
+  .hero .stars{color:var(--gold);font-size:1.4rem;letter-spacing:4px;margin-bottom:6px}
+  .hero .stars-label{font-size:.85rem;opacity:.85}
+
+  .btn{display:inline-block;background:var(--gold);color:#fff;font-weight:700;text-decoration:none;padding:16px 34px;border-radius:8px;font-size:1.05rem;transition:filter .2s,transform .2s}
+  .btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.6);margin-left:12px}
+  .btn.ghost:hover{border-color:#fff}
+
+  .nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px 40px;color:#fff}
+  .nav .logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;letter-spacing:1px}
+  .nav .links a{color:#fff;text-decoration:none;margin-left:28px;font-size:.9rem;opacity:.9}
+  .nav .links a:hover{opacity:1;border-bottom:2px solid var(--gold)}
+
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  section{padding:84px 0}
+  .kicker{font-size:.78rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;font-weight:700}
+  h2{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;margin-bottom:12px;line-height:1.15}
+  .sub{color:var(--muted);max-width:600px;margin-bottom:36px}
+
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+  .svc{background:var(--white);border-radius:16px;padding:30px 26px;box-shadow:0 8px 30px rgba(20,33,61,.08);text-align:center;transition:transform .25s,box-shadow .25s;border-bottom:3px solid transparent}
+  .svc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(20,33,61,.15);border-bottom-color:var(--gold)}
+  .svc .ico{font-size:2rem;margin-bottom:12px}
+  .svc h4{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:6px}
+  .svc p{font-size:.9rem;color:var(--muted)}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;text-align:center;background:var(--ink);border-radius:20px;padding:44px 30px;color:#fff}
+  .stats b{display:block;font-family:'Playfair Display',serif;font-size:2.6rem;color:var(--gold)}
+  .stats span{font-size:.85rem;opacity:.8}
+
+  .quote{border-left:4px solid var(--gold);padding:0 0 0 22px;font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;color:var(--ink);margin-bottom:14px}
+  .quote small{display:block;font-family:'Inter',sans-serif;font-style:normal;font-size:.85rem;color:var(--muted);margin-top:8px}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+  .gallery img.visible{opacity:1;transform:none}
+  .hidden{display:none !important}
+
+  .contact{text-align:center;background:var(--ink);border-radius:20px;padding:52px 30px;color:#fff}
+  .contact .phone{display:inline-block;font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold);text-decoration:none;margin:12px 0}
+  .contact .small{opacity:.7;font-size:.9rem}
+
+  .call-sticky{position:fixed;bottom:0;left:0;right:0;padding:12px 20px 16px;background:rgba(250,247,242,.94);backdrop-filter:blur(10px);box-shadow:0 -6px 24px rgba(0,0,0,.1);text-align:center;z-index:50}
+  .call-sticky a{display:block;max-width:640px;margin:0 auto;background:linear-gradient(90deg,var(--gold),#e0b23a);color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem;padding:16px;border-radius:10px;animation:pulse 2.5s infinite}
+  .spacer{height:90px}
+  @media(max-width:640px){.hero{min-height:92vh}.hero h1{font-size:2.3rem}.nav .links{display:none}}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">Crownside Dental Studio</div>
+    <div class="links">
+      <a href="#services">Services</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="bg"></div>
+    <div class="overlay"></div>
+    <div class="inner">
+      <div class="eyebrow">Serving Wichita KS</div>
+      <h1>Crownside Dental Studio</h1>
+      <p>Premium Family Dentistry &amp; Cosmetic Care with a gentle, personal touch. Your smile is in trusted hands.</p>
+      <div class="stars">★★★★★</div>
+      <div class="stars-label">5.0 — loved by families across Wichita KS</div>
+      <div style="margin-top:26px">
+        <a class="btn" href="tel:(316) 555-0117">📞 Book Today</a>
+        <a class="btn ghost" href="#services">Explore Services</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="kicker reveal">What we offer</div>
+      <h2 class="reveal">Modern care, classic warmth</h2>
+      <p class="sub reveal">Comfortable, judgement-free care for the whole family — using the latest technology.</p>
+      <div class="services">
+        <div class="svc reveal"><div class="ico">✦</div><h4>Family Dentistry</h4><p>Gentle, thorough care from our friendly team.</p></div>
+        <div class="svc reveal delay-1"><div class="ico">✦</div><h4>Cosmetic Care</h4><p>Modern treatments with clear, upfront pricing.</p></div>
+        <div class="svc reveal delay-2"><div class="ico">✦</div><h4>Emergency Visits</h4><p>Personalized care designed around your needs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="background:var(--white)">
+    <div class="wrap">
+      <div class="stats reveal">
+        <div><b>25+</b><span>Years trusted</span></div>
+        <div><b>4,800+</b><span>Happy patients</span></div>
+        <div><b>98%</b><span>Recommend us</span></div>
+        <div><b>24/7</b><span>Free phone support</span></div>
+      </div>
+      <div class="quote reveal" style="margin-top:40px">
+        "From the moment you walk in, you're treated like family. Gentle hands, honest advice, and a doctor who actually listens."
+        <small>— A happy Wichita KS patient</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="kicker reveal">Our space</div>
+      <h2 class="reveal">Visit us</h2>
+      <p class="sub reveal">A calm, modern office designed around your comfort.</p>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" alt="office 1" onerror="this.parentElement.style.display='none'" class="g">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80" alt="office 2" onerror="this.parentElement.style.display='none'" class="g">
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div class="kicker" style="color:var(--gold)">Get started</div>
+        <h2>Ready for a healthier smile?</h2>
+        <p>Call us for a free consultation:</p>
+        <a class="phone" href="tel:(316) 555-0117">(316) 555-0117</a>
+        <div class="small">Fast response · 7 days a week</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="spacer"></div>
+  <div class="call-sticky"><a href="tel:(316) 555-0117">📞 Tap to Call (316) 555-0117</a></div>
+
+<script>
+  // Scroll-reveal animations (premium feel)
+  (function(){
+    var els = document.querySelectorAll('.reveal, .gallery img');
+    function check(){ els.forEach(function(e){ var r=e.getBoundingClientRect(); if(r.top<window.innerHeight-60)e.classList.add('visible'); }); }
+    window.addEventListener('scroll', check); check();
+  })();
+</script>
+</body>
+</html>

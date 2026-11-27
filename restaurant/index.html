@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosie's Kitchen | McPherson KS Homestyle Dinners</title>
+<meta name="description" content="Rosie's Kitchen — Homestyle Dinners, Fresh-Baked Pie &amp; Comfort Classics in McPherson KS. Call (620) 555-0123.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fdf6ec; --ink:#3d2c24; --rust:#b4592f; --tomato:#c94f2b;
+    --leaf:#5b7a4a; --gold:#e0a92f; --muted:#8a7563; --white:#fff; --border:#e9dcc8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65}
+  ::selection{background:var(--rust);color:#fff}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+  .kicker{font-size:.74rem;letter-spacing:3px;text-transform:uppercase;color:var(--rust);font-weight:800;margin-bottom:8px}
+  h2{font-family:'DM Serif Display',serif;font-size:2.4rem;font-weight:400;margin-bottom:10px}
+  .sub{color:var(--muted);margin-bottom:34px}
+
+  /* Top bar */
+  .topbar{background:var(--ink);color:#fff;text-align:center;font-size:.85rem;padding:9px 12px}
+  .topbar b{color:var(--gold)}
+
+  /* HEADER with photo */
+  .hero{position:relative;text-align:center;color:#fff;padding:90px 20px 100px;overflow:hidden}
+  .hero .heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,28,20,.68),rgba(42,28,20,.82))}
+  .hero .inner{position:relative;z-index:2;max-width:680px;margin:0 auto}
+  .hero .emark{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--gold);letter-spacing:2px;margin-bottom:10px}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:3.6rem;margin-bottom:10px;line-height:1}
+  .hero p{font-size:1.15rem;opacity:.95;margin-bottom:14px}
+  .hero .stars{color:var(--gold);font-size:1.3rem;letter-spacing:3px;margin-top:10px}
+  .btn{display:inline-block;background:var(--tomato);color:#fff;font-weight:800;text-decoration:none;padding:15px 32px;border-radius:40px;font-size:1.02rem;transition:filter .2s,transform .2s}
+  .btn:hover{filter:brightness(1.07);transform:translateY(-2px)}
+
+  section{padding:72px 0}
+  .aboutc{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  .aboutc img{width:100%;border-radius:14px;box-shadow:0 12px 30px rgba(61,44,36,.15)}
+  .aboutc div p{color:var(--muted)}
+
+  .menu{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .menugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .dish{background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+  .dish h4{font-family:'DM Serif Display',serif;font-size:1.25rem}
+  .dish .price{color:var(--rust);font-weight:800;float:right}
+  .dish p{font-size:.88rem;color:var(--muted)}
+
+  .quote{border-left:4px solid var(--gold);padding-left:20px;font-family:'DM Serif Display',serif;font-size:1.25rem;margin-top:34px}
+  .quote small{display:block;font-family:'Nunito',sans-serif;font-size:.82rem;color:var(--muted);margin-top:8px}
+
+  /* AI ASSISTANT SHOWCASE */
+  .ai{background:var(--ink);color:#fff;border-radius:24px;padding:52px 40px;position:relative;overflow:hidden}
+  .ai .glow{position:absolute;top:-80px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,var(--tomato),transparent 70%);opacity:.3}
+  .ai h2{color:#fff}
+  .ai .kicker{color:var(--gold)}
+  .ai .auter{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin-top:8px}
+  .ai .blurb p{color:rgba(255,255,255,.85);font-size:.98rem;margin-bottom:12px}
+  .ai .blurb li{color:rgba(255,255,255,.85);font-size:.92rem;margin-left:18px;margin-bottom:6px}
+  .chat{background:var(--cream);border-radius:16px;padding:14px;color:var(--ink);box-shadow:0 18px 44px rgba(0,0,0,.35)}
+  .chat .crate{max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+  .chat .msg{max-width:82%;padding:9px 13px;border-radius:14px;font-size:.86rem}
+  .chat .user{background:#dce9d3;color:var(--ink);align-self:flex-end;border-bottom-right-radius:4px}
+  .chat .bot{background:#fff;border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px}
+  .chat .in{display:flex;gap:8px;margin-top:10px}
+  .chat .in input{flex:1;border:1px solid var(--border);border-radius:20px;padding:10px 14px;font-family:inherit;background:#fff}
+  .chat .in button{background:var(--rust);color:#fff;border:none;border-radius:20px;padding:10px 18px;font-weight:800;cursor:pointer}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+
+  .contact{text-align:center;background:var(--rust);border-radius:20px;padding:48px 30px;color:#fff}
+  .contact .phone{display:inline-block;font-size:1.8rem;font-weight:800;color:#fff;text-decoration:none;margin:10px 0}
+  .contact .small{opacity:.85;font-size:.9rem}
+
+  .call-sticky{position:fixed;bottom:0;left:0;right:0;padding:12px 20px 16px;background:rgba(253,246,236,.95);backdrop-filter:blur(10px);box-shadow:0 -6px 24px rgba(0,0,0,.12);text-align:center;z-index:40}
+  .call-sticky a{display:block;max-width:640px;margin:0 auto;background:linear-gradient(90deg,var(--tomato),var(--rust));color:#fff;text-decoration:none;font-weight:800;font-size:1.1rem;padding:16px;border-radius:40px}
+  footer{text-align:center;padding:20px;color:var(--muted);font-size:.85rem}
+  .spacer{height:88px}
+  @media(max-width:640px){.hero h1{font-size:2.6rem}.aboutc{grid-template-columns:1fr}.auter{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="topbar">⭐⭐⭐⭐⭐ &#9733; "Best <b>Homestyle Dinners</b> in McPherson KS!" &nbsp;·&nbsp; Family-owned for over <b>20 years</b></div>
+
+  <header class="hero">
+    <img class="heroimg" src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=1400&q=80" alt="" onerror="this.remove()">
+    <div class="inner">
+      <div class="emark">EST. 2004 &nbsp;·&nbsp; FAMILY-OWNED</div>
+      <h1>Rosie's Kitchen</h1>
+      <p>Homemade Homestyle Dinners &amp; Fresh-Baked Pie, made with love in McPherson KS — just like Nana used to make.</p>
+      <div class="stars">★★★★★</div>
+      <div style="margin-top:22px"><a class="btn" href="tel:(620) 555-0123">📞 Order / Book</a></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap aboutc">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="inside our restaurant" >
+      <div>
+        <div class="kicker">Our story</div>
+        <h2>Welcome to the family</h2>
+        <p>For over two decades, Rosie's Kitchen has been serving up warm, home-cooked meals to our neighbors in McPherson KS. Every dish is made from scratch, every customer is family, and every visit ends with a smile.</p>
+        <div class="quote">"The best Fresh-Baked Pie I've ever had — it tastes like grandma's kitchen."<small>— Regular customer, McPherson KS</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu">
+    <div class="wrap">
+      <div class="kicker">From our kitchen</div>
+      <h2>Customer favorites</h2>
+      <p class="sub">Fresh, homemade, and made to order.</p>
+      <div class="menugrid">
+        <div class="dish"><span class="price">$11</span><h4>Homestyle Dinners</h4><p>Our signature dish, made daily from the family recipe.</p></div>
+        <div class="dish"><span class="price">$7</span><h4>Fresh-Baked Pie</h4><p>Slow-cooked and full of flavor, served with a smile.</p></div>
+        <div class="dish"><span class="price">$12</span><h4>Comfort Classics</h4><p>The crowd-pleaser the whole family loves.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="ai">
+        <div class="glow"></div>
+        <div class="auter">
+          <div class="blurb">
+            <div class="kicker">Meet our AI assistant</div>
+            <h2>Questions answered 24/7</h2>
+            <p>Can't get through on the phone? Our AI assistant is always on — it can check hours, answer menu questions, take reservations, and pass your message to the restaurant day or night.</p>
+            <ul>
+              <li>&#10003; Knows menus, hours &amp; the service area</li>
+              <li>&#10003; Takes reservations &amp; messages 24/7</li>
+              <li>&#10003; Built to feel friendly &amp; human</li>
+            </ul>
+            <p style="margin-top:10px;color:var(--gold);font-size:.9rem;">Try it live below &#8595; <i>(this preview demo answers sample questions)</i></p>
+          </div>
+          <div class="chat">
+            <div class="crate" id="chatlog">
+              <div class="msg bot">Hi! Welcome to Rosie's Kitchen &#128522; Can I get you a table, check our hours, or answer a menu question?</div>
+            </div>
+            <div class="in">
+              <input id="chatinput" placeholder="Try: are you open today?">
+              <button onclick="ask()">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker">Gallery</div>
+      <h2>A taste of home</h2>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=80" alt="food" onerror="this.parentElement.style.display='none'">
+        <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80" alt="food" onerror="this.parentElement.style.display='none'">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="food" onerror="this.parentElement.style.display='none'">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="contact">
+        <div class="kicker" style="color:#ffd9a0">Come on in</div>
+        <h2 style="color:#fff">We'd love to see you</h2>
+        <p style="opacity:.9">Open daily · Dine-in, pickup &amp; order ahead</p>
+        <a class="phone" href="tel:(620) 555-0123">(620) 555-0123</a>
+        <div class="small">McPherson KS · Reservations &amp; to-go available</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="spacer"></div>
+  <div class="call-sticky"><a href="tel:(620) 555-0123">📞 Tap to Call (620) 555-0123</a></div>
+  <footer>&copy; Rosie's Kitchen · McPherson KS</footer>
+
+<script>
+  function ask(){
+    var inp=document.getElementById('chatinput'), log=document.getElementById('chatlog');
+    var q=(inp.value||'').trim(); if(!q)return;
+    var add=function(t,c){var d=document.createElement('div');d.className='msg '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;};
+    add(q,'user'); inp.value='';
+    var lower=q.toLowerCase();
+    var reply;
+    if(lower.indexOf('hour')>-1||lower.indexOf('open')>-1||lower.indexOf('close')>-1)reply='We\'re open 7 days a week, 11am\u20138pm! Want a reservation?';
+    else if(lower.indexOf('menu')>-1||lower.indexOf('food')>-1||lower.indexOf('special')>-1)reply='Today\'s special is the Homestyle Dinners \u2014 it\'s the family favorite!';
+    else if(lower.indexOf('reservation')>-1||lower.indexOf('table')>-1||lower.indexOf('book')>-1)reply='I\'d love to get you a table \ud83d\ude42 How many people and what time?';
+    else if(lower.indexOf('address')>-1||lower.indexOf('where')>-1)reply='You\'ll find us right here in McPherson KS. Want directions?';
+    else reply='Great question! I can help with hours, the menu, and reservations. Let me get that for you.';
+    setTimeout(function(){add(reply,'bot');},600);
+  }
+</script>
+</body>
+</html>
